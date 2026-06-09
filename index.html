@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Studies — ImagineArt</title>
+  <meta name="description" content="See how businesses, agencies, and marketing teams use ImagineArt to produce high-quality creative at scale — faster, cheaper, and without external dependencies." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@100..900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:  #090909;
+      --bg2: #0f0f0f;
+      --bg3: #151515;
+      --line: rgba(255,255,255,.07);
+      --accent: #8A3FFC;
+      --accent-dim: rgba(138,63,252,.12);
+      --accent-mid: rgba(138,63,252,.55);
+      --text: #ffffff;
+      --muted: rgba(255,255,255,.45);
+      --muted2: rgba(255,255,255,.28);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Google Sans Flex', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-top: 60px;
+    }
+
+    /* ─── ORB BACKGROUND ─── */
+    .orb-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 1;
+      animation: orbDrift 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle,rgba(120,60,220,.09) 0%,transparent 65%);
+      top: -200px; left: -180px;
+      animation-duration: 20s;
+    }
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle,rgba(80,80,210,.07) 0%,transparent 65%);
+      top: 30%; right: -150px;
+      animation-duration: 24s;
+      animation-delay: -6s;
+    }
+    .orb-3 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle,rgba(160,50,200,.06) 0%,transparent 65%);
+      bottom: 10%; left: 30%;
+      animation-duration: 28s;
+      animation-delay: -12s;
+    }
+    @keyframes orbDrift {
+      0%   { transform: translate(0, 0) scale(1); }
+      33%  { transform: translate(40px, -30px) scale(1.06); }
+      66%  { transform: translate(-20px, 50px) scale(.95); }
+      100% { transform: translate(30px, 20px) scale(1.04); }
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 60px; padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(10,10,10,.85);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--line);
+    }
+    .n-logo { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+    .n-logo svg { display: block; }
+    .n-links { display: flex; align-items: center; gap: 28px; }
+    .n-links a {
+      text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500;
+      transition: color .15s; white-space: nowrap;
+    }
+    .n-links a:hover { color: var(--text); }
+    .n-links a.active { color: var(--accent); }
+    .n-ctas { display: flex; align-items: center; gap: 10px; }
+    .n-start {
+      background: #fff; color: var(--bg); font-size: 14px; font-weight: 500;
+      padding: 8px 20px; border-radius: 100px; text-decoration: none;
+      transition: opacity .15s; white-space: nowrap;
+    }
+    .n-start:hover { opacity: .85; }
+
+    /* ─── MAIN WRAPPER ─── */
+    main { position: relative; z-index: 1; }
+
+    /* ─── HERO FOLD ─── */
+    .hero-fold {
+      display: grid;
+      grid-template-columns: 48fr 52fr;
+      height: 790px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-fold-left {
+      padding: 80px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-label {
+      display: inline-block; width: fit-content;
+      font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-dim);
+      border: 1px solid rgba(138,63,252,.28);
+      padding: 5px 14px; border-radius: 100px;
+      margin-bottom: 28px; text-decoration: none;
+      transition: border-color .15s;
+    }
+    .hero-label:hover { border-color: rgba(138,63,252,.5); }
+    .hero-fold-left h1 {
+      font-size: clamp(34px, 3.6vw, 56px);
+      font-weight: 700; line-height: 1.1; letter-spacing: -.025em;
+      color: #fff; margin-bottom: 18px;
+    }
+    .hero-fold-left p {
+      font-size: 16px; font-weight: 420; line-height: 1.7;
+      color: var(--muted); max-width: 420px; margin-bottom: 36px;
+    }
+    .hero-ctas { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-primary {
+      text-decoration: none; color: #fff; background: var(--accent);
+      font-size: 14px; font-weight: 600; padding: 12px 24px; border-radius: 10px;
+      transition: opacity .18s;
+    }
+    .btn-primary:hover { opacity: .88; }
+    .btn-secondary {
+      text-decoration: none; color: var(--muted); border: 1px solid var(--line);
+      font-size: 14px; font-weight: 560; padding: 11px 24px; border-radius: 10px;
+      transition: color .18s, border-color .18s;
+    }
+    .btn-secondary:hover { color: #fff; border-color: rgba(255,255,255,.22); }
+    .hero-fold-right {
+      position: relative; overflow: hidden;
+      border-left: 1px solid var(--line);
+      min-height: 560px;
+    }
+    .hero-fold-right::before {
+      content: ''; position: absolute;
+      left: 0; top: 0; bottom: 0; width: 72px;
+      background: linear-gradient(to right, var(--bg), transparent);
+      z-index: 10; pointer-events: none;
+    }
+    .tile-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 10px; padding: 10px 16px 10px 24px;
+      animation: tileScroll 55s ease-in-out infinite alternate;
+    }
+    .hero-fold-right:hover .tile-grid { animation-play-state: paused; }
+    @keyframes tileScroll {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-55%); }
+    }
+    .tile {
+      aspect-ratio: 4 / 5.8; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.07); overflow: hidden;
+    }
+    .tile img, .tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ─── DIVIDER LINE ─── */
+    .section-rule {
+      height: 1px;
+      background: var(--line);
+      margin: 0 40px;
+    }
+
+    /* ─── FEATURED CASE STUDY ─── */
+    .featured-cs {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--line);
+      padding: 72px 80px;
+    }
+    .featured-cs-inner {
+      display: grid;
+      grid-template-columns: 60fr 40fr;
+      gap: 64px;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .featured-cs-left {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .featured-label {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--accent-mid);
+      background: var(--accent-dim);
+      border: 1px solid rgba(167,139,250,.2);
+      padding: 4px 12px;
+      border-radius: 100px;
+      width: fit-content;
+    }
+    .featured-cs-left h2 {
+      font-size: clamp(24px, 2.8vw, 36px);
+      font-weight: 680;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      color: #fff;
+    }
+    .featured-cs-left p {
+      font-size: 15px;
+      font-weight: 420;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 500px;
+    }
+    .featured-metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(167,139,250,.22);
+      padding: 5px 14px;
+      border-radius: 100px;
+      width: fit-content;
+    }
+    .featured-metric::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .featured-read-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 560;
+      transition: color .18s;
+      width: fit-content;
+    }
+    .featured-read-link:hover { color: var(--text); }
+    .featured-cs-right {}
+    .featured-img-placeholder {
+      aspect-ratio: 16/9;
+      background: var(--bg3);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .featured-img-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 40%, rgba(120,60,220,.06) 0%, transparent 60%);
+      z-index: 1;
+    }
+    .featured-img-placeholder img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ─── CARD IMAGE PLACEHOLDER ─── */
+    .cs-card-img {
+      width: 100%;
+      aspect-ratio: 3/2;
+      background: linear-gradient(135deg,var(--bg3) 0%,rgba(100,60,200,.05) 100%);
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      margin-bottom: 16px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .cs-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ─── CASE STUDY GRID ─── */
+    .cs-grid-wrap {
+      padding: 0 40px;
+      margin: 64px 0 0;
+    }
+    .cs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .cs-card {
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg);
+      transition: background .2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+    .cs-card:hover { background: var(--bg2); }
+    .cs-card:hover .cs-link { color: var(--text); }
+
+    .cs-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent-mid);
+      margin-bottom: 2px;
+    }
+
+    .cs-metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(167,139,250,.22);
+      padding: 4px 12px;
+      border-radius: 100px;
+      width: fit-content;
+      margin-bottom: 6px;
+    }
+    .cs-metric::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .cs-title {
+      font-size: 17px;
+      font-weight: 640;
+      line-height: 1.35;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .cs-desc {
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .cs-link {
+      font-size: 13px;
+      font-weight: 560;
+      color: var(--muted2);
+      margin-top: 8px;
+      transition: color .18s;
+    }
+
+    /* ─── CTA BAND ─── */
+    .cta-band {
+      margin: 80px 40px 0;
+      padding: 72px 48px;
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(167,139,250,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-band-title {
+      font-size: clamp(26px, 3.5vw, 38px);
+      font-weight: 680;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      color: #fff;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .cta-band-sub {
+      font-size: 16px;
+      font-weight: 420;
+      color: var(--muted);
+      margin-bottom: 36px;
+      position: relative;
+    }
+    .cta-band-btns {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: #fff;
+      color: #000;
+      font-size: 14px;
+      font-weight: 650;
+      padding: 12px 28px;
+      border-radius: 10px;
+      transition: opacity .18s;
+    }
+    .btn-primary:hover { opacity: .88; }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 560;
+      padding: 11px 28px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.18);
+      transition: border-color .18s, background .18s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.36); background: rgba(255,255,255,.05); }
+
+    /* ─── FOOTER ─── */
+    .site-footer {
+      margin-top: 80px;
+      border-top: 1px solid var(--line);
+      position: relative;
+      z-index: 1;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      padding: 60px 40px 48px;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-col { display: flex; flex-direction: column; gap: 12px; }
+    .footer-col-head {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 4px;
+    }
+    .footer-col a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 420;
+      transition: color .18s;
+    }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 40px;
+      flex-wrap: wrap;
+    }
+    .f-wm { display: flex; align-items: center; text-decoration: none; }
+    .f-copy {
+      color: var(--muted2);
+      font-size: 12.5px;
+      flex: 1;
+    }
+    .f-legal { display: flex; align-items: center; gap: 20px; }
+    .f-legal a {
+      text-decoration: none;
+      color: var(--muted2);
+      font-size: 12.5px;
+      transition: color .18s;
+    }
+    .f-legal a:hover { color: var(--muted); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .cs-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: repeat(2, 1fr); }
+      .featured-cs { padding: 56px 40px; }
+      .featured-cs-inner { gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; gap: 16px; }
+      .n-links { display: none; }
+      .hero { padding: 72px 24px 60px; }
+      .section-rule { margin: 0 24px; }
+      .cs-grid-wrap { padding: 0 24px; margin-top: 48px; }
+      .cs-grid { grid-template-columns: 1fr; }
+      .cta-band { margin: 60px 24px 0; padding: 48px 28px; }
+      .footer-top { grid-template-columns: 1fr 1fr; padding: 40px 24px 36px; gap: 28px; }
+      .footer-bottom { padding: 20px 24px; flex-direction: column; align-items: flex-start; gap: 16px; }
+      .f-copy { flex: none; }
+      .featured-cs { padding: 48px 24px; }
+      .featured-cs-inner { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media (max-width: 480px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .n-talk { display: none; }
+    }
+
+    /* ─── MORE READING ─── */
+    .more-reading { background: var(--bg2); border-top: 1px solid var(--line); padding: 72px 80px; position: relative; z-index: 1; }
+    .more-reading-inner { max-width: 1200px; margin: 0 auto; }
+    .more-reading-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; }
+    .more-reading-header h2 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -.02em; color: #fff; }
+    .more-reading-all { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .15s; white-space: nowrap; }
+    .more-reading-all:hover { color: #fff; }
+    .more-reading-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .mr-card { text-decoration: none; display: flex; flex-direction: column; }
+    .mr-card-img { aspect-ratio: 16/9; border-radius: 14px; background: var(--bg3); border: 1px solid var(--line); margin-bottom: 18px; overflow: hidden; position: relative; }
+    .mr-card-img::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 80% at 30% 40%, rgba(138,63,252,.1) 0%, transparent 65%); }
+    .mr-card-tag { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted2); margin-bottom: 8px; }
+    .mr-card-title { font-size: 15px; font-weight: 600; line-height: 1.45; color: rgba(255,255,255,.88); letter-spacing: -.01em; transition: color .15s; }
+    .mr-card:hover .mr-card-title { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- ORB BACKGROUND -->
+  <div class="orb-wrap" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="https://www.imagine.art" class="n-logo">
+      <svg height="30" width="191" viewBox="0 0 381 60" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#wmc)"><path d="M58.9513 15.6866C58.9513 7.02304 51.9395 0 43.2783 0H15.5993C6.97502 0 0 6.99539 0 15.6037V43.4009C0 52.0092 6.97502 58.9862 15.5993 58.9862H43.3796C51.9855 58.9862 58.979 51.9908 58.979 43.3825V15.6866H58.9606H58.9513Z" fill="url(#wm0)"/><path d="M29.4756 47.3442C32.2306 39.0862 38.7541 32.3581 47.3139 29.5101C38.7541 26.6622 32.2213 19.9157 29.4756 11.6576C26.7206 19.9157 20.197 26.6438 11.6372 29.4917C20.197 32.3396 26.7298 39.0862 29.4756 47.3442Z" fill="url(#wm1)"/><path d="M58.9514 15.2816L54.6577 14.2402L42.1359 10.7286C40.4405 22.0374 47.4431 22.4982 53.635 23.9452C56.5927 24.6365 58.9699 25.8715 58.9699 30.2678V15.2816H58.9514Z" fill="url(#wm2)"/><path d="M5.33492 35.038C2.37722 34.3468 0 33.1302 0 28.7155V43.7108L4.29374 44.7523L16.8156 48.2638C18.511 36.9551 11.5083 36.4943 5.31649 35.0473L5.33492 35.0288V35.038Z" fill="white"/><path d="M224.776 8.57894C224.776 5.84162 226.923 3.75867 229.651 3.75867C232.378 3.75867 234.525 5.84162 234.525 8.57894C234.525 11.3163 232.378 13.3992 229.651 13.3992C226.923 13.3992 224.776 11.3163 224.776 8.57894Z" fill="#ffffff"/><path d="M233.502 17.6771H225.781V48.0089H233.502V17.6771Z" fill="#ffffff"/><path d="M239.316 28.744V48.0159H247.038V31.2509C247.038 22.1542 260.767 22.1542 260.767 31.2509V48.0159H268.488V28.744C268.488 13.0666 239.298 13.0666 239.298 28.744H239.316Z" fill="#ffffff"/><path d="M122.132 20.4714C114.199 13.8815 96.8027 16.6373 96.8027 28.7295V48.0013H104.524V31.2364C104.524 22.1396 118.253 22.1396 118.253 31.2364V48.0013H125.974V31.2364C125.974 22.1396 139.703 22.1396 139.703 31.2364V48.0013H147.425V28.7295C147.425 16.6373 130.029 13.8815 122.095 20.4714H122.123H122.132Z" fill="#ffffff"/><path d="M288.178 16.9376C278.9 16.9376 271.888 23.7763 271.888 32.8177C271.888 41.8592 278.909 48.6979 288.298 48.6979C295.448 48.6979 301.299 44.8362 303.759 39.1219H295.181C293.734 40.8085 291.339 41.9698 288.473 41.9698C284.317 41.9698 281.157 39.4168 280.162 35.4998H304.229C304.395 34.7256 304.469 33.7763 304.469 32.9468C304.469 23.7855 297.447 16.9468 288.178 16.9468V16.9376ZM280.217 29.85C281.286 26.0989 284.262 23.6565 288.178 23.6565C292.094 23.6565 295.254 26.1542 296.194 29.85H280.199H280.217Z" fill="#ffffff"/><path d="M212.669 21.1066C210.228 18.4983 206.846 16.95 202.746 16.95C194.361 16.95 188.003 23.4937 188.003 32.0652C188.003 40.6366 194.361 47.1804 202.82 47.1804C206.865 47.1804 210.246 45.632 212.688 43.079V45.0974C212.688 50.1573 209.656 53.1896 204.893 53.1896C201.806 53.1896 199.134 51.8993 198.001 49.8163H189.874C191.32 56.0559 197.236 60.0099 204.828 60.0099C214.162 60.0099 220.409 53.9453 220.409 44.7288V17.6688H212.688V21.1251V21.1066H212.669ZM204.358 39.9453C199.539 39.9453 195.974 36.5629 195.974 32.0375C195.974 27.5122 199.539 24.185 204.358 24.185C209.177 24.185 212.688 27.5675 212.688 32.0375C212.688 36.5076 209.067 39.9453 204.358 39.9453Z" fill="#ffffff"/><path d="M381 25.1063V17.6593H374.136V8.59021H366.414V17.6593H359.596C352.299 17.6593 345.01 21.5764 345.01 29.4105V48.0096H352.732V31.9174C352.732 27.3644 356.168 25.1156 359.596 25.1156H366.414V36.5902C366.414 44.4243 373.712 48.3414 381 48.3414V40.922C377.563 40.922 374.136 38.6455 374.136 34.0925V25.1156H381V25.1063Z" fill="#ffffff"/><path d="M176.163 17.6546V21.2214C176.163 21.2214 176.108 21.1477 176.08 21.1201C167.336 11.627 151.497 19.6915 151.479 32.8067C151.479 45.9219 167.327 53.968 176.08 44.4933C176.108 44.4657 176.136 44.4196 176.163 44.3919V47.9588H183.885V17.6546H176.163ZM167.779 41.1938C163.015 41.1938 159.449 37.5717 159.449 32.8067C159.449 28.0417 163.015 24.4196 167.779 24.4196C172.542 24.4196 176.163 28.0417 176.163 32.8067C176.163 37.5717 172.598 41.1938 167.779 41.1938Z" fill="#ffffff"/><path d="M91.9655 10.9879H84.2441V47.9925H91.9655V10.9879Z" fill="#ffffff"/><path d="M318.861 8.07898H328.287L343.619 48.0052H334.884L332.046 40.2541H314.862L312.089 48.0052H303.474L318.861 8.07898ZM329.337 32.8993L323.496 16.8716L317.599 32.8993H329.347H329.337Z" fill="#ffffff"/></g><defs><linearGradient id="wm0" x1="4.56" y1="54.41" x2="54.39" y2="4.62" gradientUnits="userSpaceOnUse"><stop stop-color="#240E77"/><stop offset="0.57" stop-color="#34195B"/><stop offset="1" stop-color="#4E2B78"/></linearGradient><linearGradient id="wm1" x1="19.8" y1="39.17" x2="38.93" y2="20.07" gradientUnits="userSpaceOnUse"><stop stop-color="#FBF9FF"/><stop offset="0.05" stop-color="#E6E0F8"/><stop offset="0.14" stop-color="#CABFEF"/><stop offset="0.23" stop-color="#B5A5E8"/><stop offset="0.32" stop-color="#A693E2"/><stop offset="0.41" stop-color="#9C88DF"/><stop offset="0.52" stop-color="#9A85DF"/><stop offset="0.62" stop-color="#A189E1"/><stop offset="0.77" stop-color="#B694EA"/><stop offset="0.95" stop-color="#D8A6F7"/><stop offset="0.96" stop-color="#DAA7F8"/></linearGradient><linearGradient id="wm2" x1="43.31" y1="22.79" x2="59.58" y2="17.64" gradientUnits="userSpaceOnUse"><stop stop-color="#CC98F8"/><stop offset="0.57" stop-color="#F2C2FA"/><stop offset="1" stop-color="white"/></linearGradient><clipPath id="wmc"><rect width="381" height="60" fill="white"/></clipPath></defs></svg>
+    </a>
+    <div class="n-links">
+      <a href="https://www.imagine.art/business/">Business</a>
+      <a href="https://www.imagine.art/business/enterprise">Enterprise</a>
+      <a href="https://www.imagine.art/business/solutions">Solutions</a>
+      <a href="https://www.imagine.art/business/industries">Industries</a>
+      <a class="active" href="https://www.imagine.art/business/case-studies">Case Studies</a>
+      <a href="https://www.imagine.art/business/resources">Resources</a>
+      <a href="https://www.imagine.art/workflow">Workflows</a>
+    </div>
+    <div class="n-ctas">
+      <a href="https://www.imagine.art/business/enterprise#enterprise-contact-form" class="n-start">Book A Demo</a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- HERO FOLD -->
+    <section class="hero-fold">
+      <div class="hero-fold-left">
+        <a href="https://www.imagine.art/business/enterprise#enterprise-contact-form" class="hero-label">ImagineArt Enterprise</a>
+        <h1>How Brands Scale Creative Production with ImagineArt</h1>
+        <p>Businesses, agencies, and marketing teams around the world use ImagineArt Enterprise to produce on-brand content at scale — and spend less doing it.</p>
+        <div class="hero-ctas">
+          <a href="https://www.imagine.art/business/enterprise#enterprise-contact-form" class="btn-primary">Book a Demo</a>
+          <a href="https://www.imagine.art/business/enterprise" class="btn-secondary">View Enterprise →</a>
+        </div>
+      </div>
+      <div class="hero-fold-right">
+        <div class="tile-grid">
+          <div class="tile"><video autoplay muted loop playsinline><source src="assets/ft5cdu63wd5rrxji8ob41m54.mp4" type="video/mp4"></video></div>
+          <div class="tile"><img src="assets/1 (1).webp" alt=""></div>
+          <div class="tile"><img src="assets/1 (3).webp" alt=""></div>
+          <div class="tile"><img src="assets/10 (1).webp" alt=""></div>
+          <div class="tile"><video autoplay muted loop playsinline><source src="assets/k3gjqcid8pbzgr4zmtiiwuqg.mp4" type="video/mp4"></video></div>
+          <div class="tile"><img src="assets/13.webp" alt=""></div>
+          <div class="tile"><img src="assets/17.webp" alt=""></div>
+          <div class="tile"><img src="assets/18.webp" alt=""></div>
+          <div class="tile"><video autoplay muted loop playsinline><source src="assets/ncnqahjujr7ow6yu3s1e27sc.mp4" type="video/mp4"></video></div>
+          <div class="tile"><img src="assets/21.webp" alt=""></div>
+          <div class="tile"><img src="assets/27 (1).webp" alt=""></div>
+          <div class="tile"><img src="assets/3 (1).webp" alt=""></div>
+          <div class="tile"><video autoplay muted loop playsinline><source src="assets/p7ic9jvnkq5ioqnciu9fddb4.mp4" type="video/mp4"></video></div>
+          <div class="tile"><img src="assets/30.webp" alt=""></div>
+          <div class="tile"><img src="assets/36.webp" alt=""></div>
+          <div class="tile"><img src="assets/4.webp" alt=""></div>
+          <div class="tile"><img src="assets/5.webp" alt=""></div>
+          <div class="tile"><video autoplay muted loop playsinline><source src="assets/vrvmsmc4022db6vv5bz69v8w.mp4" type="video/mp4"></video></div>
+          <div class="tile"><img src="assets/6.webp" alt=""></div>
+          <div class="tile"><img src="assets/9 (1).webp" alt=""></div>
+          <div class="tile"><img src="assets/9 (2).webp" alt=""></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED CASE STUDY -->
+    <section class="featured-cs">
+      <div class="featured-cs-inner">
+        <div class="featured-cs-left">
+          <div class="featured-label">Featured · Agency</div>
+          <h2>How Buzz Lab Produces in 2 Hours What Used to Take Days</h2>
+          <p>Buzz Lab built a hybrid AI production model — real footage extended through ImagineArt. The result: 60+ visuals in the same window that previously produced one. The agency now handles more clients without adding headcount.</p>
+          <div class="featured-metric">60x output in the same session</div>
+          <a href="https://www.imagine.art/business/case-studies/buzz-lab" class="featured-read-link">Read the full story →</a>
+        </div>
+        <div class="featured-cs-right">
+          <div class="featured-img-placeholder"><img src="assets/Buzzlab.png" alt="Buzz Lab"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE STUDY GRID -->
+    <div class="cs-grid-wrap">
+      <div class="cs-grid">
+
+        <!-- Card 1: Buzzlab -->
+        <a href="https://www.imagine.art/business/case-studies/buzz-lab" class="cs-card">
+          <div class="cs-card-img"><img src="assets/Buzzlab.png" alt="Buzz Lab"></div>
+          <div class="cs-tag">Agency</div>
+          <div class="cs-metric">60x output in the same window</div>
+          <div class="cs-title">How a social media agency produces in 2 hours what used to take days</div>
+          <div class="cs-desc">Buzz Lab runs hybrid production — real footage extended through AI. ImagineArt covers their full content stack: social campaigns, branded video, and fast-turnaround client deliverables.</div>
+          <div class="cs-link">Read story →</div>
+        </a>
+
+        <!-- Card 2: Framon Group -->
+        <a href="https://www.imagine.art/business/case-studies/framon-group" class="cs-card">
+          <div class="cs-card-img"><img src="assets/framon.png" alt="Framon Group"></div>
+          <div class="cs-tag">Manufacturing</div>
+          <div class="cs-metric">Production time cut in half</div>
+          <div class="cs-title">How an Italian lighting manufacturer brought visual creation fully in-house</div>
+          <div class="cs-desc">A 3-person marketing team at an 80-person manufacturer now generates all product and campaign imagery without external freelancers — from catalogues to Instagram.</div>
+          <div class="cs-link">Read story →</div>
+        </a>
+
+        <!-- Card 3: KND Naval Design -->
+        <a href="https://www.imagine.art/business/case-studies/knd-naval-design" class="cs-card">
+          <div class="cs-card-img"><img src="assets/navaldesign.jpg" alt="KND Naval Design"></div>
+          <div class="cs-tag">Engineering</div>
+          <div class="cs-metric">3–7 days to 1–4 hours per concept</div>
+          <div class="cs-title">How a naval architecture firm visualizes vessels before they're built</div>
+          <div class="cs-desc">KND Naval Design produces tender submissions, concept art, and operational scene visuals without external rendering artists — even for confidential military programs.</div>
+          <div class="cs-link">Read story →</div>
+        </a>
+
+        <!-- Card 4: Xolour -->
+        <a href="https://www.imagine.art/business/case-studies/xolour" class="cs-card">
+          <div class="cs-card-img"><img src="assets/xolour.png" alt="Xolour"></div>
+          <div class="cs-tag">Agency</div>
+          <div class="cs-metric">Fully rebuilt around AI</div>
+          <div class="cs-title">How an advertising agency rebuilt its entire offering — and started turning clients away</div>
+          <div class="cs-desc">Xolour replaced film crews and production budgets with AI-driven creative content. They now field inbound demand and are scaling headcount.</div>
+          <div class="cs-link">Read story →</div>
+        </a>
+
+        <!-- Card 5: Rolleman -->
+        <a href="https://www.imagine.art/business/case-studies/rolleman-nl" class="cs-card">
+          <div class="cs-card-img"><img src="assets/rolleman.png" alt="Rolleman"></div>
+          <div class="cs-tag">Brand</div>
+          <div class="cs-metric">Weeks to hours for campaign visuals</div>
+          <div class="cs-title">How a premium brand replaced agency shoots with AI-driven campaign imagery</div>
+          <div class="cs-desc">Rolleman maintains a premium visual identity without external agencies, location shoots, or multi-week production cycles — responding to trends in real time.</div>
+          <div class="cs-link">Read story →</div>
+        </a>
+
+        <!-- Card 6: WithFeeling -->
+        <a href="https://www.imagine.art/business/case-studies/withfeeling" class="cs-card">
+          <div class="cs-card-img"><img src="assets/withfeeling.png" alt="WithFeeling"></div>
+          <div class="cs-tag">Creative Agency</div>
+          <div class="cs-metric">10–15 variations in 20 minutes</div>
+          <div class="cs-title">How a sonic branding agency replaced stock libraries with content that's actually on brand</div>
+          <div class="cs-desc">WithFeeling generates surreal, brand-consistent visuals for editorial publications, pitch decks, and social video — replacing stock libraries and freelancer briefs.</div>
+          <div class="cs-link">Read story →</div>
+        </a>
+
+        <!-- Card 7: FJWU -->
+        <a href="https://www.imagine.art/business/case-studies/fjwu-visual-communication-design" class="cs-card">
+          <div class="cs-card-img"><img src="assets/fjwu.png" alt="FJWU"></div>
+          <div class="cs-tag">Higher Education</div>
+          <div class="cs-metric">67% increase in creativity scores</div>
+          <div class="cs-title">How FJWU drove a 67% surge in student creative performance</div>
+          <div class="cs-desc">Fatima Jinnah Women University integrated ImagineArt's Creative Suite into project-based learning — measuring a 67% increase in creativity scores, a 41% reduction in inconsistency, and 100% positive improvement across every student in the cohort.</div>
+          <div class="cs-link">Read story →</div>
+        </a>
+
+        <!-- Card 8: Mnsaj -->
+        <a href="https://www.imagine.art/business/case-studies/mnsaj-generative-marketing-content" class="cs-card">
+          <div class="cs-card-img"><img src="assets/mnsaj.jpg" alt="Mnsaj"></div>
+          <div class="cs-tag">eCommerce</div>
+          <div class="cs-metric">50% faster content turnaround</div>
+          <div class="cs-title">Slashing content turnaround by 50% and achieving total creative autonomy</div>
+          <div class="cs-desc">Mnsaj, a high-growth eCommerce startup in the GCC region, eliminated all external studio dependencies by integrating ImagineArt Teams — halving time-to-market, producing studio-grade visuals on demand, and removing creative costs that were blocking scale.</div>
+          <div class="cs-link">Read story →</div>
+        </a>
+
+        <!-- Card 9: Smarters -->
+        <a href="https://www.imagine.art/business/case-studies/smarters-mnc-campaign" class="cs-card">
+          <div class="cs-card-img"><img src="assets/smarters.jpg" alt="Smarters MNC Campaign"></div>
+          <div class="cs-tag">Digital Marketing</div>
+          <div class="cs-metric">586K users · 68% opt-in rate</div>
+          <div class="cs-title">Scaling campaigns for MNCs with 586K unique users and 68% opt-in rate</div>
+          <div class="cs-desc">Smarters ran a personalized generative AI campaign for Unilever's Knorr brand in Mexico — featuring real-time celebrity inpainting at scale. 586,000 unique users generated their own personalized images and opted in at nearly 3× the market average.</div>
+          <div class="cs-link">Read story →</div>
+        </a>
+
+        <!-- Card 10: USA Home Improvement -->
+        <a href="https://www.imagine.art/business/case-studies/usa-home-improvement" class="cs-card">
+          <div class="cs-card-img"><img src="assets/USAhomeimprovement.png" alt="USA Home Improvement"></div>
+          <div class="cs-tag">Home Services</div>
+          <div class="cs-metric">Days to hours for ad production</div>
+          <div class="cs-title">How a home services company replaced 3-day production cycles with same-day ad creation</div>
+          <div class="cs-desc">USA Home Improvement generates seasonal and storm-response social ads in hours without design briefs, freelancers, or external tools — producing six creative formats in a single session.</div>
+          <div class="cs-link">Read story →</div>
+        </a>
+
+        <!-- Card 11: Noise2Signal -->
+        <a href="https://www.imagine.art/business/case-studies/noise2signal" class="cs-card">
+          <div class="cs-card-img"><img src="assets/noise2signal.png" alt="Noise2Signal"></div>
+          <div class="cs-tag">Creative Agency</div>
+          <div class="cs-metric">Project turnaround cut in half</div>
+          <div class="cs-title">How a creative agency consolidated its entire AI stack onto one platform</div>
+          <div class="cs-desc">Noise2Signal replaced a fragmented multi-tool AI workflow with ImagineArt — cutting project turnaround from 2 days to 1, eliminating context-switching, and reducing reliance on external freelancers.</div>
+          <div class="cs-link">Read story →</div>
+        </a>
+
+        <!-- Card 12: Design Culture Company -->
+        <a href="https://www.imagine.art/business/case-studies/design-culture-company" class="cs-card">
+          <div class="cs-card-img"><img src="assets/designculturecompany.png" alt="Design Culture Company"></div>
+          <div class="cs-tag">Strategic Design Agency</div>
+          <div class="cs-metric">75% execution → 45% execution</div>
+          <div class="cs-title">How a strategic design agency flipped its ratio from execution-heavy to concept-first</div>
+          <div class="cs-desc">Design Culture Company shifted from 75% execution / 25% concept to the inverse — using ImagineArt for cinematic visuals, character development, and brand narratives that previously required fragmented external tools.</div>
+          <div class="cs-link">Read story →</div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- CTA BAND -->
+    <div class="cta-band">
+      <div class="cta-band-title">Ready to see results like these?</div>
+      <div class="cta-band-sub">Join thousands of teams producing content faster with ImagineArt.</div>
+      <div class="cta-band-btns">
+        <a href="https://www.imagine.art/business/enterprise#enterprise-contact-form" class="btn-primary">Book A Demo</a>
+        <a href="https://www.imagine.art/business/enterprise" class="btn-ghost">View Enterprise</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MORE READING -->
+  <section class="more-reading">
+    <div class="more-reading-inner">
+      <div class="more-reading-header">
+        <h2>More Reading</h2>
+        <a href="https://www.imagine.art/business/resources" class="more-reading-all">See all resources →</a>
+      </div>
+      <div class="more-reading-grid">
+        <a href="https://www.imagine.art/business/resources" class="mr-card">
+          <div class="mr-card-img"></div>
+          <div class="mr-card-tag">Beauty</div>
+          <p class="mr-card-title">Beauty Creative Production Playbook</p>
+        </a>
+        <a href="https://www.imagine.art/business/resources" class="mr-card">
+          <div class="mr-card-img"></div>
+          <div class="mr-card-tag">Fashion</div>
+          <p class="mr-card-title">Fashion Creative Production Playbook</p>
+        </a>
+        <a href="https://www.imagine.art/business/resources" class="mr-card">
+          <div class="mr-card-img"></div>
+          <div class="mr-card-tag">Fitness</div>
+          <p class="mr-card-title">Fitness Creative Production Playbook</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-col">
+        <span class="footer-col-head">Platform</span>
+        <a href="https://www.imagine.art/workflow">Workflows</a>
+        <a href="https://www.imagine.art/ad-studio">Ad Studio</a>
+        <a href="#">AI Fashion Studio</a>
+        <a href="https://www.imagine.art/ai-film-studio">Film Studio</a>
+        <a href="https://www.imagine.art/mcp">MCP Integration</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-head">Solutions</span>
+        <a href="https://www.imagine.art/business/enterprise">Enterprise</a>
+        <a href="https://www.imagine.art/teams-plan">Teams Plan</a>
+        <a href="https://www.imagine.art/business/solutions/agencies">Agencies &amp; Studios</a>
+        <a href="https://www.imagine.art/business/content-at-scale">Content at Scale</a>
+        <a href="https://www.imagine.art/business/solutions/ecommerce">E-commerce</a>
+        <a href="https://www.imagine.art/personal-computer">Personal Computer</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-head">Industries</span>
+        <a href="https://www.imagine.art/business/industries/food">Food &amp; Beverage</a>
+        <a href="https://www.imagine.art/business/industries/fashion">Fashion</a>
+        <a href="https://www.imagine.art/business/industries/real-estate">Real Estate</a>
+        <a href="https://www.imagine.art/business/industries/travel">Travel</a>
+        <a href="https://www.imagine.art/business/industries/automotive">Automotive</a>
+        <a href="https://www.imagine.art/business/industries/healthcare">Healthcare</a>
+        <a href="https://www.imagine.art/business/industries/fitness-sports">Fitness &amp; Sports</a>
+        <a href="https://www.imagine.art/business/industries/education">Education</a>
+        <a href="https://www.imagine.art/business/solutions/small-businesses">Small Businesses</a>
+        <a href="https://www.imagine.art/business/solutions/marketing-teams">Marketing Teams</a>
+      </div>
+      <div class="footer-col">
+        <span class="footer-col-head">Resources</span>
+        <a href="https://www.imagine.art/business/resources">Resources</a>
+        <a href="https://www.imagine.art/subscription">Pricing</a>
+        <a href="https://help.imagine.art/">Help Center</a>
+        <a href="https://www.imagine.art/api/home">API Docs</a>
+        <a href="https://www.imagine.art/business/enterprise#enterprise-contact-form">Contact Sales</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <a href="https://www.imagine.art" class="f-wm">
+        <svg height="24" width="152" viewBox="0 0 381 60" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#fwc)"><path d="M58.9513 15.6866C58.9513 7.02304 51.9395 0 43.2783 0H15.5993C6.97502 0 0 6.99539 0 15.6037V43.4009C0 52.0092 6.97502 58.9862 15.5993 58.9862H43.3796C51.9855 58.9862 58.979 51.9908 58.979 43.3825V15.6866H58.9606H58.9513Z" fill="url(#fw0)"/><path d="M29.4756 47.3442C32.2306 39.0862 38.7541 32.3581 47.3139 29.5101C38.7541 26.6622 32.2213 19.9157 29.4756 11.6576C26.7206 19.9157 20.197 26.6438 11.6372 29.4917C20.197 32.3396 26.7298 39.0862 29.4756 47.3442Z" fill="url(#fw1)"/><path d="M58.9514 15.2816L54.6577 14.2402L42.1359 10.7286C40.4405 22.0374 47.4431 22.4982 53.635 23.9452C56.5927 24.6365 58.9699 25.8715 58.9699 30.2678V15.2816H58.9514Z" fill="url(#fw2)"/><path d="M5.33492 35.038C2.37722 34.3468 0 33.1302 0 28.7155V43.7108L4.29374 44.7523L16.8156 48.2638C18.511 36.9551 11.5083 36.4943 5.31649 35.0473L5.33492 35.0288V35.038Z" fill="white"/><path d="M224.776 8.57894C224.776 5.84162 226.923 3.75867 229.651 3.75867C232.378 3.75867 234.525 5.84162 234.525 8.57894C234.525 11.3163 232.378 13.3992 229.651 13.3992C226.923 13.3992 224.776 11.3163 224.776 8.57894Z" fill="#ffffff"/><path d="M233.502 17.6771H225.781V48.0089H233.502V17.6771Z" fill="#ffffff"/><path d="M239.316 28.744V48.0159H247.038V31.2509C247.038 22.1542 260.767 22.1542 260.767 31.2509V48.0159H268.488V28.744C268.488 13.0666 239.298 13.0666 239.298 28.744H239.316Z" fill="#ffffff"/><path d="M122.132 20.4714C114.199 13.8815 96.8027 16.6373 96.8027 28.7295V48.0013H104.524V31.2364C104.524 22.1396 118.253 22.1396 118.253 31.2364V48.0013H125.974V31.2364C125.974 22.1396 139.703 22.1396 139.703 31.2364V48.0013H147.425V28.7295C147.425 16.6373 130.029 13.8815 122.095 20.4714H122.123H122.132Z" fill="#ffffff"/><path d="M288.178 16.9376C278.9 16.9376 271.888 23.7763 271.888 32.8177C271.888 41.8592 278.909 48.6979 288.298 48.6979C295.448 48.6979 301.299 44.8362 303.759 39.1219H295.181C293.734 40.8085 291.339 41.9698 288.473 41.9698C284.317 41.9698 281.157 39.4168 280.162 35.4998H304.229C304.395 34.7256 304.469 33.7763 304.469 32.9468C304.469 23.7855 297.447 16.9468 288.178 16.9468V16.9376ZM280.217 29.85C281.286 26.0989 284.262 23.6565 288.178 23.6565C292.094 23.6565 295.254 26.1542 296.194 29.85H280.199H280.217Z" fill="#ffffff"/><path d="M212.669 21.1066C210.228 18.4983 206.846 16.95 202.746 16.95C194.361 16.95 188.003 23.4937 188.003 32.0652C188.003 40.6366 194.361 47.1804 202.82 47.1804C206.865 47.1804 210.246 45.632 212.688 43.079V45.0974C212.688 50.1573 209.656 53.1896 204.893 53.1896C201.806 53.1896 199.134 51.8993 198.001 49.8163H189.874C191.32 56.0559 197.236 60.0099 204.828 60.0099C214.162 60.0099 220.409 53.9453 220.409 44.7288V17.6688H212.688V21.1251V21.1066H212.669ZM204.358 39.9453C199.539 39.9453 195.974 36.5629 195.974 32.0375C195.974 27.5122 199.539 24.185 204.358 24.185C209.177 24.185 212.688 27.5675 212.688 32.0375C212.688 36.5076 209.067 39.9453 204.358 39.9453Z" fill="#ffffff"/><path d="M381 25.1063V17.6593H374.136V8.59021H366.414V17.6593H359.596C352.299 17.6593 345.01 21.5764 345.01 29.4105V48.0096H352.732V31.9174C352.732 27.3644 356.168 25.1156 359.596 25.1156H366.414V36.5902C366.414 44.4243 373.712 48.3414 381 48.3414V40.922C377.563 40.922 374.136 38.6455 374.136 34.0925V25.1156H381V25.1063Z" fill="#ffffff"/><path d="M176.163 17.6546V21.2214C176.163 21.2214 176.108 21.1477 176.08 21.1201C167.336 11.627 151.497 19.6915 151.479 32.8067C151.479 45.9219 167.327 53.968 176.08 44.4933C176.108 44.4657 176.136 44.4196 176.163 44.3919V47.9588H183.885V17.6546H176.163ZM167.779 41.1938C163.015 41.1938 159.449 37.5717 159.449 32.8067C159.449 28.0417 163.015 24.4196 167.779 24.4196C172.542 24.4196 176.163 28.0417 176.163 32.8067C176.163 37.5717 172.598 41.1938 167.779 41.1938Z" fill="#ffffff"/><path d="M91.9655 10.9879H84.2441V47.9925H91.9655V10.9879Z" fill="#ffffff"/><path d="M318.861 8.07898H328.287L343.619 48.0052H334.884L332.046 40.2541H314.862L312.089 48.0052H303.474L318.861 8.07898ZM329.337 32.8993L323.496 16.8716L317.599 32.8993H329.347H329.337Z" fill="#ffffff"/></g><defs><linearGradient id="fw0" x1="4.56" y1="54.41" x2="54.39" y2="4.62" gradientUnits="userSpaceOnUse"><stop stop-color="#240E77"/><stop offset="0.57" stop-color="#34195B"/><stop offset="1" stop-color="#4E2B78"/></linearGradient><linearGradient id="fw1" x1="19.8" y1="39.17" x2="38.93" y2="20.07" gradientUnits="userSpaceOnUse"><stop stop-color="#FBF9FF"/><stop offset="0.05" stop-color="#E6E0F8"/><stop offset="0.14" stop-color="#CABFEF"/><stop offset="0.23" stop-color="#B5A5E8"/><stop offset="0.32" stop-color="#A693E2"/><stop offset="0.41" stop-color="#9C88DF"/><stop offset="0.52" stop-color="#9A85DF"/><stop offset="0.62" stop-color="#A189E1"/><stop offset="0.77" stop-color="#B694EA"/><stop offset="0.95" stop-color="#D8A6F7"/><stop offset="0.96" stop-color="#DAA7F8"/></linearGradient><linearGradient id="fw2" x1="43.31" y1="22.79" x2="59.58" y2="17.64" gradientUnits="userSpaceOnUse"><stop stop-color="#CC98F8"/><stop offset="0.57" stop-color="#F2C2FA"/><stop offset="1" stop-color="white"/></linearGradient><clipPath id="fwc"><rect width="381" height="60" fill="white"/></clipPath></defs></svg>
+      </a>
+      <span class="f-copy">&copy; 2026 ImagineArt. All rights reserved.</span>
+      <div class="f-legal">
+        <a href="https://www.imagine.art/privacy-policy">Privacy Policy</a>
+        <a href="https://www.imagine.art/terms-and-conditions">Terms of Service</a>
+        <a href="#">Security</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
+

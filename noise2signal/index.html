@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noise2Signal x ImagineArt: One Platform. Half the Time.</title>
+  <meta name="description" content="How Noise2Signal eliminated multi-tool context switching, reduced freelancer dependency, and cut comparable project timelines from 2 days to 1 — by consolidating their entire creative stack into ImagineArt." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #090909; --bg2: #0f0f0f; --bg3: #151515;
+      --line: rgba(255,255,255,.07);
+      --accent: #8A3FFC; --accent-dim: rgba(138,63,252,.12); --accent-mid: rgba(138,63,252,.55);
+      --text: #ffffff; --muted: rgba(255,255,255,.45); --muted2: rgba(255,255,255,.28);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Google Sans Flex', system-ui, sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; overflow-x: hidden; padding-top: 60px; }
+    .orb-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(120px); animation: orbDrift 20s ease-in-out infinite alternate; }
+    .orb-1 { width: 700px; height: 700px; background: radial-gradient(circle, rgba(138,63,252,.07) 0%, transparent 65%); top: -200px; left: -180px; }
+    .orb-2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(80,40,210,.05) 0%, transparent 65%); top: 40%; right: -150px; animation-duration: 26s; animation-delay: -8s; }
+    @keyframes orbDrift { 0% { transform: translate(0,0) scale(1); } 33% { transform: translate(40px,-30px) scale(1.06); } 66% { transform: translate(-20px,50px) scale(.95); } 100% { transform: translate(30px,20px) scale(1.04); } }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; height: 60px; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; background: rgba(10,10,10,.85); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border-bottom: 1px solid var(--line); }
+    .n-logo { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+    .n-links { display: flex; align-items: center; gap: 28px; }
+    .n-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .15s; white-space: nowrap; }
+    .n-links a:hover { color: var(--text); }
+    .n-links a.active { color: var(--accent); }
+    .n-ctas { display: flex; align-items: center; gap: 10px; }
+    .n-start { background: #fff; color: var(--bg); font-size: 14px; font-weight: 500; padding: 8px 20px; border-radius: 100px; text-decoration: none; transition: opacity .15s; white-space: nowrap; }
+    .n-start:hover { opacity: .85; }
+    main { position: relative; z-index: 1; }
+    .back-bar { display: flex; align-items: center; padding: 18px 80px; border-bottom: 1px solid var(--line); }
+    .back-link { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 520; transition: color .18s; }
+    .back-link:hover { color: var(--text); }
+    .back-link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .breadcrumb { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted2); margin-left: 20px; padding-left: 20px; border-left: 1px solid var(--line); }
+    .breadcrumb .bc-current { color: rgba(255,255,255,.55); }
+    .hero-fold { border-bottom: 1px solid var(--line); padding: 80px 80px 72px; max-width: 800px; }
+    .cs-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+    .cs-tag-pill { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(138,63,252,.28); padding: 4px 12px; border-radius: 100px; }
+    .cs-tag-plain { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: rgba(255,255,255,.05); border: 1px solid var(--line); padding: 4px 12px; border-radius: 100px; }
+    .hero-fold h1 { font-size: clamp(28px, 3.4vw, 48px); font-weight: 700; line-height: 1.1; letter-spacing: -.025em; color: #fff; margin-bottom: 18px; }
+    .cs-hero-sub { font-size: 15.5px; font-weight: 400; line-height: 1.72; color: var(--muted); max-width: 620px; margin-bottom: 40px; }
+    .stat-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .stat-item { padding: 20px 22px; background: var(--bg2); }
+    .stat-val { font-size: 18px; font-weight: 700; letter-spacing: -.02em; color: #fff; margin-bottom: 5px; line-height: 1.2; }
+    .stat-val em { font-style: normal; color: var(--accent); }
+    .stat-label { font-size: 11px; font-weight: 500; color: var(--muted); line-height: 1.4; }
+    .cs-body { max-width: 1200px; margin: 0 auto; padding: 0 80px 80px; display: grid; grid-template-columns: 1fr 272px; gap: 80px; align-items: start; }
+    .cs-article { min-width: 0; }
+    .cs-sidebar { position: sticky; top: 80px; }
+    .sidebar-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 26px 22px; margin-bottom: 12px; }
+    .sidebar-label { font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted2); margin-bottom: 18px; }
+    .sidebar-item { margin-bottom: 14px; }
+    .sidebar-item:last-child { margin-bottom: 0; }
+    .sidebar-key { font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+    .sidebar-val { font-size: 13.5px; font-weight: 500; color: #fff; line-height: 1.4; }
+    .sidebar-divider { height: 1px; background: var(--line); margin: 14px 0; }
+    .sidebar-cta { display: block; text-align: center; text-decoration: none; background: var(--accent); color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 10px; transition: opacity .18s; }
+    .sidebar-cta:hover { opacity: .88; }
+    .sidebar-cta-ghost { display: block; text-align: center; text-decoration: none; color: var(--muted); border: 1px solid var(--line); font-size: 14px; font-weight: 560; padding: 11px 20px; border-radius: 10px; transition: color .18s, border-color .18s; margin-top: 8px; }
+    .sidebar-cta-ghost:hover { color: #fff; border-color: rgba(255,255,255,.2); }
+    .cs-section { margin-bottom: 52px; }
+    .cs-section-label { font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted2); padding-bottom: 14px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .cs-section h2 { font-size: 22px; font-weight: 680; letter-spacing: -.015em; color: #fff; margin-bottom: 16px; line-height: 1.25; }
+    .cs-section p { font-size: 15.5px; font-weight: 400; line-height: 1.78; color: rgba(255,255,255,.68); margin-bottom: 14px; }
+    .cs-section p:last-child { margin-bottom: 0; }
+    .cs-section ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .cs-section ul li { font-size: 15.5px; font-weight: 400; line-height: 1.65; color: rgba(255,255,255,.68); padding-left: 22px; position: relative; }
+    .cs-section ul li::before { content: ''; position: absolute; left: 0; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+    .cs-quote { margin: 32px 0; padding: 24px 28px 24px 32px; background: rgba(138,63,252,.05); border: 1px solid rgba(138,63,252,.18); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; }
+    .cs-quote-mark { display: block; font-size: 56px; line-height: .7; font-weight: 800; color: var(--accent); opacity: .35; margin-bottom: 14px; font-family: Georgia, serif; }
+    .cs-quote p { font-size: 16px; font-style: italic; font-weight: 420; line-height: 1.72; color: rgba(255,255,255,.84); margin-bottom: 14px !important; }
+    .cs-quote cite { font-size: 11.5px; font-weight: 600; font-style: normal; color: var(--muted); letter-spacing: .03em; }
+    .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 20px 0 24px; }
+    .impact-card { padding: 26px 26px; background: var(--bg2); }
+    .impact-card-label { font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .impact-card-text { font-size: 14.5px; font-weight: 400; line-height: 1.7; color: rgba(255,255,255,.65); }
+    .cs-rule { height: 1px; background: var(--line); margin: 52px 0; }
+    .cs-cta-wrap { position: relative; z-index: 1; }
+    .cs-cta-section { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 80px 40px; text-align: center; }
+    .cs-cta-section h2 { font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; letter-spacing: -.025em; color: #fff; margin-bottom: 14px; }
+    .cs-cta-section p { font-size: 16px; font-weight: 400; color: var(--muted); max-width: 460px; margin: 0 auto 36px; line-height: 1.65; }
+    .cta-btns { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn-primary { text-decoration: none; color: #fff; background: var(--accent); font-size: 14px; font-weight: 600; padding: 12px 26px; border-radius: 10px; transition: opacity .18s; }
+    .btn-primary:hover { opacity: .88; }
+    .btn-ghost { text-decoration: none; color: var(--muted); border: 1px solid var(--line); font-size: 14px; font-weight: 560; padding: 11px 26px; border-radius: 10px; transition: color .18s, border-color .18s; }
+    .btn-ghost:hover { color: #fff; border-color: rgba(255,255,255,.22); }
+    .site-footer { background: #060606; border-top: 1px solid var(--line); padding: 72px 80px 40px; }
+    .footer-top { display: grid; grid-template-columns: repeat(4,1fr); gap: 48px; padding-bottom: 64px; border-bottom: 1px solid var(--line); }
+    .footer-col { display: flex; flex-direction: column; gap: 14px; }
+    .footer-col-head { font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: rgba(255,255,255,.28); margin-bottom: 6px; }
+    .footer-col a { font-size: 14px; color: rgba(255,255,255,.5); text-decoration: none; transition: color .15s; }
+    .footer-col a:hover { color: rgba(255,255,255,.88); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 32px; flex-wrap: wrap; gap: 16px; }
+    .f-wm { display: flex; align-items: center; text-decoration: none; }
+    .f-wm svg { height: 24px; width: auto; }
+    .f-copy { font-size: 12px; color: rgba(255,255,255,.18); }
+    .f-legal { display: flex; gap: 24px; }
+    .f-legal a { font-size: 12px; color: rgba(255,255,255,.22); text-decoration: none; transition: color .15s; }
+    .f-legal a:hover { color: rgba(255,255,255,.5); }
+    .more-reading { background: var(--bg2); border-top: 1px solid var(--line); padding: 72px 80px; position: relative; z-index: 1; }
+    .more-reading-inner { max-width: 1200px; margin: 0 auto; }
+    .more-reading-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; }
+    .more-reading-header h2 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -.02em; color: #fff; }
+    .more-reading-all { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .15s; white-space: nowrap; }
+    .more-reading-all:hover { color: #fff; }
+    .more-reading-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .mr-card { text-decoration: none; display: flex; flex-direction: column; }
+    .mr-card-img { aspect-ratio: 16/9; border-radius: 14px; background: var(--bg3); border: 1px solid var(--line); margin-bottom: 18px; overflow: hidden; position: relative; }
+    .mr-card-img::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 80% at 30% 40%, rgba(138,63,252,.1) 0%, transparent 65%); }
+    .mr-card-tag { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted2); margin-bottom: 8px; }
+    .mr-card-title { font-size: 15px; font-weight: 600; line-height: 1.45; color: rgba(255,255,255,.88); letter-spacing: -.01em; transition: color .15s; }
+    .mr-card:hover .mr-card-title { color: #fff; }
+    .cs-cover-img { width: 100%; aspect-ratio: 16/9; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .cs-cover-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  </style>
+</head>
+<body>
+<div class="orb-wrap"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+
+<nav>
+  <a href="https://www.imagine.art" class="n-logo">
+    <svg height="30" width="191" viewBox="0 0 381 60" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#nlc)"><path d="M58.9513 15.6866C58.9513 7.02304 51.9395 0 43.2783 0H15.5993C6.97502 0 0 6.99539 0 15.6037V43.4009C0 52.0092 6.97502 58.9862 15.5993 58.9862H43.3796C51.9855 58.9862 58.979 51.9908 58.979 43.3825V15.6866H58.9606H58.9513Z" fill="url(#nl0)"/><path d="M29.4756 47.3442C32.2306 39.0862 38.7541 32.3581 47.3139 29.5101C38.7541 26.6622 32.2213 19.9157 29.4756 11.6576C26.7206 19.9157 20.197 26.6438 11.6372 29.4917C20.197 32.3396 26.7298 39.0862 29.4756 47.3442Z" fill="url(#nl1)"/><path d="M58.9514 15.2816L54.6577 14.2402L42.1359 10.7286C40.4405 22.0374 47.4431 22.4982 53.635 23.9452C56.5927 24.6365 58.9699 25.8715 58.9699 30.2678V15.2816H58.9514Z" fill="url(#nl2)"/><path d="M5.33492 35.038C2.37722 34.3468 0 33.1302 0 28.7155V43.7108L4.29374 44.7523L16.8156 48.2638C18.511 36.9551 11.5083 36.4943 5.31649 35.0473L5.33492 35.0288V35.038Z" fill="white"/><path d="M224.776 8.57894C224.776 5.84162 226.923 3.75867 229.651 3.75867C232.378 3.75867 234.525 5.84162 234.525 8.57894C234.525 11.3163 232.378 13.3992 229.651 13.3992C226.923 13.3992 224.776 11.3163 224.776 8.57894Z" fill="#ffffff"/><path d="M233.502 17.6771H225.781V48.0089H233.502V17.6771Z" fill="#ffffff"/><path d="M239.316 28.744V48.0159H247.038V31.2509C247.038 22.1542 260.767 22.1542 260.767 31.2509V48.0159H268.488V28.744C268.488 13.0666 239.298 13.0666 239.298 28.744H239.316Z" fill="#ffffff"/><path d="M122.132 20.4714C114.199 13.8815 96.8027 16.6373 96.8027 28.7295V48.0013H104.524V31.2364C104.524 22.1396 118.253 22.1396 118.253 31.2364V48.0013H125.974V31.2364C125.974 22.1396 139.703 22.1396 139.703 31.2364V48.0013H147.425V28.7295C147.425 16.6373 130.029 13.8815 122.095 20.4714H122.123H122.132Z" fill="#ffffff"/><path d="M288.178 16.9376C278.9 16.9376 271.888 23.7763 271.888 32.8177C271.888 41.8592 278.909 48.6979 288.298 48.6979C295.448 48.6979 301.299 44.8362 303.759 39.1219H295.181C293.734 40.8085 291.339 41.9698 288.473 41.9698C284.317 41.9698 281.157 39.4168 280.162 35.4998H304.229C304.395 34.7256 304.469 33.7763 304.469 32.9468C304.469 23.7855 297.447 16.9468 288.178 16.9468V16.9376ZM280.217 29.85C281.286 26.0989 284.262 23.6565 288.178 23.6565C292.094 23.6565 295.254 26.1542 296.194 29.85H280.199H280.217Z" fill="#ffffff"/><path d="M212.669 21.1066C210.228 18.4983 206.846 16.95 202.746 16.95C194.361 16.95 188.003 23.4937 188.003 32.0652C188.003 40.6366 194.361 47.1804 202.82 47.1804C206.865 47.1804 210.246 45.632 212.688 43.079V45.0974C212.688 50.1573 209.656 53.1896 204.893 53.1896C201.806 53.1896 199.134 51.8993 198.001 49.8163H189.874C191.32 56.0559 197.236 60.0099 204.828 60.0099C214.162 60.0099 220.409 53.9453 220.409 44.7288V17.6688H212.688V21.1251V21.1066H212.669ZM204.358 39.9453C199.539 39.9453 195.974 36.5629 195.974 32.0375C195.974 27.5122 199.539 24.185 204.358 24.185C209.177 24.185 212.688 27.5675 212.688 32.0375C212.688 36.5076 209.067 39.9453 204.358 39.9453Z" fill="#ffffff"/><path d="M381 25.1063V17.6593H374.136V8.59021H366.414V17.6593H359.596C352.299 17.6593 345.01 21.5764 345.01 29.4105V48.0096H352.732V31.9174C352.732 27.3644 356.168 25.1156 359.596 25.1156H366.414V36.5902C366.414 44.4243 373.712 48.3414 381 48.3414V40.922C377.563 40.922 374.136 38.6455 374.136 34.0925V25.1156H381V25.1063Z" fill="#ffffff"/><path d="M176.163 17.6546V21.2214C176.163 21.2214 176.108 21.1477 176.08 21.1201C167.336 11.627 151.497 19.6915 151.479 32.8067C151.479 45.9219 167.327 53.968 176.08 44.4933C176.108 44.4657 176.136 44.4196 176.163 44.3919V47.9588H183.885V17.6546H176.163ZM167.779 41.1938C163.015 41.1938 159.449 37.5717 159.449 32.8067C159.449 28.0417 163.015 24.4196 167.779 24.4196C172.542 24.4196 176.163 28.0417 176.163 32.8067C176.163 37.5717 172.598 41.1938 167.779 41.1938Z" fill="#ffffff"/><path d="M91.9655 10.9879H84.2441V47.9925H91.9655V10.9879Z" fill="#ffffff"/><path d="M318.861 8.07898H328.287L343.619 48.0052H334.884L332.046 40.2541H314.862L312.089 48.0052H303.474L318.861 8.07898ZM329.337 32.8993L323.496 16.8716L317.599 32.8993H329.347H329.337Z" fill="#ffffff"/></g><defs><linearGradient id="nl0" x1="4.56" y1="54.41" x2="54.39" y2="4.62" gradientUnits="userSpaceOnUse"><stop stop-color="#240E77"/><stop offset="0.57" stop-color="#34195B"/><stop offset="1" stop-color="#4E2B78"/></linearGradient><linearGradient id="nl1" x1="19.8" y1="39.17" x2="38.93" y2="20.07" gradientUnits="userSpaceOnUse"><stop stop-color="#FBF9FF"/><stop offset="0.05" stop-color="#E6E0F8"/><stop offset="0.14" stop-color="#CABFEF"/><stop offset="0.23" stop-color="#B5A5E8"/><stop offset="0.32" stop-color="#A693E2"/><stop offset="0.41" stop-color="#9C88DF"/><stop offset="0.52" stop-color="#9A85DF"/><stop offset="0.62" stop-color="#A189E1"/><stop offset="0.77" stop-color="#B694EA"/><stop offset="0.95" stop-color="#D8A6F7"/><stop offset="0.96" stop-color="#DAA7F8"/></linearGradient><linearGradient id="nl2" x1="43.31" y1="22.79" x2="59.58" y2="17.64" gradientUnits="userSpaceOnUse"><stop stop-color="#CC98F8"/><stop offset="0.57" stop-color="#F2C2FA"/><stop offset="1" stop-color="white"/></linearGradient><clipPath id="nlc"><rect width="381" height="60" fill="white"/></clipPath></defs></svg>
+  </a>
+  <div class="n-links">
+    <a href="https://www.imagine.art/business/">Business</a>
+    <a href="https://www.imagine.art/business/enterprise">Enterprise</a>
+    <a href="https://www.imagine.art/business/solutions">Solutions</a>
+    <a href="https://www.imagine.art/business/industries">Industries</a>
+    <a class="active" href="https://www.imagine.art/business/case-studies">Case Studies</a>
+    <a href="https://www.imagine.art/business/resources">Resources</a>
+    <a href="https://www.imagine.art/workflow">Workflows</a>
+  </div>
+  <div class="n-ctas">
+    <a href="https://www.imagine.art/business/enterprise#enterprise-contact-form" class="n-start">Book A Demo</a>
+  </div>
+</nav>
+
+<main>
+  <div class="back-bar">
+    <a href="../" class="back-link">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Case Studies
+    </a>
+    <span class="breadcrumb">
+      Creative Agency <span class="bc-current">/ Noise2Signal</span>
+    </span>
+  </div>
+
+  <div class="cs-cover-img"><img src="../assets/noise2signal.png" alt="Noise2Signal"></div>
+
+  <section class="hero-fold">
+    <div class="cs-meta">
+      <span class="cs-tag-pill">Case Study</span>
+      <span class="cs-tag-plain">Creative Agency</span>
+      <span class="cs-tag-plain">ImagineArt</span>
+    </div>
+    <h1>How Noise2Signal Replaced Multi-Tool Chaos With One Creative Platform</h1>
+    <p class="cs-hero-sub">Noise2Signal eliminated context-switching across fragmented AI ecosystems, reduced external freelancer dependency, and cut comparable project timelines from 2 days to 1 — by consolidating their entire creative stack into ImagineArt.</p>
+    <div class="stat-bar">
+      <div class="stat-item">
+        <div class="stat-val">2 days <em>→ 1</em></div>
+        <div class="stat-label">Production time on comparable projects, cut by half</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">One <em>platform</em></div>
+        <div class="stat-label">Replacing multiple AI subscriptions across fragmented ecosystems</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">Fewer <em>freelancers</em></div>
+        <div class="stat-label">External dependency reduced by consolidating tools in-house</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cs-body">
+    <article class="cs-article">
+
+      <div class="cs-section">
+        <div class="cs-section-label">About</div>
+        <h2>About Noise2Signal</h2>
+        <p>Noise2Signal is a creative agency producing client-facing assets across UGC, social advertising, content, and product imagery. Founded and led by its co-founder, the team services brands that require high-quality creative output at the pace of modern marketing — where speed and iteration matter as much as the final asset.</p>
+        <p>ImagineArt is now the core platform behind Noise2Signal's creative production — the single environment where the team moves from brief to delivery without switching between tools or ecosystems.</p>
+      </div>
+
+      <div class="cs-rule"></div>
+
+      <div class="cs-section">
+        <div class="cs-section-label">The Challenge</div>
+        <h2>Fragmented Tools. Fractured Workflow.</h2>
+        <p>Before ImagineArt, Noise2Signal's creative process was built across multiple AI models sitting in different ecosystems. Each tool handled a specific function. Each function required a context switch. Over time, the compounding cost of moving between environments — different interfaces, different prompting conventions, different outputs — became a real drag on productivity.</p>
+        <p>The problem wasn't any single tool. It was the friction created by having to stitch them together. The more the team relied on AI for creative output, the more fragmented the workflow became. What should have accelerated work was instead introducing new coordination overhead.</p>
+        <ul>
+          <li>Multiple AI subscriptions across separate platforms, each with its own workflow</li>
+          <li>Context switching between tools created significant time and cognitive overhead</li>
+          <li>External freelancers filled gaps that a unified platform could have covered internally</li>
+          <li>No single environment where the full core of the work could be completed</li>
+        </ul>
+      </div>
+
+      <div class="cs-rule"></div>
+
+      <div class="cs-section">
+        <div class="cs-section-label">The Decision</div>
+        <h2>Stop Chasing Models. Start Building in One Place.</h2>
+        <p>The initial draw to ImagineArt was speed — the platform was fast, and it had the tools Noise2Signal wanted to use. But the more durable reason for committing to it was platform strategy. ImagineArt's consistent track record of integrating new frontier models meant the team didn't need to chase the latest release elsewhere. The best tools came to them.</p>
+        <p>That shift in approach — from multi-tool model chasing to single-platform trust — changed how the business ran.</p>
+
+        <div class="cs-quote">
+          <span class="cs-quote-mark">"</span>
+          <p>You cannot be model chasing at this stage of the AI development curve. You have to put your trust in a company like ImagineArt to bring the best tools to you so you can focus on what your business needs and does best.</p>
+          <cite>— Co-founder, Noise2Signal</cite>
+        </div>
+      </div>
+
+      <div class="cs-rule"></div>
+
+      <div class="cs-section">
+        <div class="cs-section-label">How They Use It</div>
+        <h2>Client Creative, From Brief to Delivery</h2>
+        <ul>
+          <li><strong style="color:rgba(255,255,255,.88);font-weight:600">UGC</strong> — user-generated-style content for client brand campaigns</li>
+          <li><strong style="color:rgba(255,255,255,.88);font-weight:600">Social ads</strong> — paid social creative for client campaigns across platforms</li>
+          <li><strong style="color:rgba(255,255,255,.88);font-weight:600">Static posts and visuals</strong> — campaign imagery, product shots, and marketing content</li>
+          <li><strong style="color:rgba(255,255,255,.88);font-weight:600">Cinematic ads</strong> — high-production-value video ads produced for client briefs</li>
+          <li><strong style="color:rgba(255,255,255,.88);font-weight:600">Competition trailers</strong> — cinematic trailers produced for competitions the company entered</li>
+          <li><strong style="color:rgba(255,255,255,.88);font-weight:600">Product imagery</strong> — client-ready product visuals across categories</li>
+        </ul>
+      </div>
+
+      <div class="cs-rule"></div>
+
+      <div class="cs-section">
+        <div class="cs-section-label">The Impact</div>
+        <h2>Faster, Leaner, More Confident</h2>
+
+        <div class="impact-grid">
+          <div class="impact-card">
+            <div class="impact-card-label">Speed</div>
+            <div class="impact-card-text">Two comparable projects — one completed before ImagineArt, one after — took 2 days and 1 day respectively. The platform cut production time on equivalent work by half.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-card-label">Cost</div>
+            <div class="impact-card-text">Subscriptions for multiple AI models across separate platforms were replaced by one. Costs reduced not just through consolidation, but through the elimination of redundant tooling.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-card-label">Freelancers</div>
+            <div class="impact-card-text">External freelancer dependency dropped. The ecosystem of tools now built into the business covers work that previously required bringing in outside support.</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-card-label">Adoption</div>
+            <div class="impact-card-text">Team adoption was immediate — driven by ease of use. Executive buy-in followed quickly, with a clear and measurable distinction in efficiency visible from early on.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-rule"></div>
+
+      <div class="cs-section">
+        <div class="cs-section-label">What's Next</div>
+        <h2>Scaling Usage as the Business Grows</h2>
+        <p>Noise2Signal intends to scale ImagineArt usage across the team as the agency grows and continues to bring on new clients. The dependency is expected to increase proportionally — not as a risk, but as a deliberate strategic bet on a platform the team trusts to keep pace with the frontier.</p>
+      </div>
+
+    </article>
+
+    <aside class="cs-sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-label">Company Details</div>
+        <div class="sidebar-item">
+          <div class="sidebar-key">Company</div>
+          <div class="sidebar-val">Noise2Signal</div>
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-item">
+          <div class="sidebar-key">Industry</div>
+          <div class="sidebar-val">Creative Agency</div>
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-item">
+          <div class="sidebar-key">Contact</div>
+          <div class="sidebar-val">Co-founder</div>
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-item">
+          <div class="sidebar-key">Plan</div>
+          <div class="sidebar-val">ImagineArt</div>
+        </div>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-item">
+          <div class="sidebar-key">Primary Use Cases</div>
+          <div class="sidebar-val">UGC · Social Ads · Product Imagery · Cinematic Ads · Campaign Visuals</div>
+        </div>
+      </div>
+      <a href="https://www.imagine.art/business/enterprise#enterprise-contact-form" class="sidebar-cta">Book a Demo</a>
+      <a href="https://www.imagine.art/business/enterprise" class="sidebar-cta-ghost">View Enterprise Plan →</a>
+    </aside>
+  </div>
+</main>
+
+<div class="cs-cta-wrap">
+  <section class="cs-cta-section">
+    <h2>Ready to transform your<br>creative production?</h2>
+    <p>Join agencies using ImagineArt to consolidate their creative stack, reduce tool overhead, and deliver client work faster.</p>
+    <div class="cta-btns">
+      <a href="https://www.imagine.art/business/enterprise#enterprise-contact-form" class="btn-primary">Book a Demo</a>
+      <a href="../" class="btn-ghost">More Case Studies →</a>
+    </div>
+  </section>
+</div>
+
+<!-- MORE READING -->
+<section class="more-reading">
+  <div class="more-reading-inner">
+    <div class="more-reading-header">
+      <h2>More Reading</h2>
+      <a href="https://www.imagine.art/business/case-studies" class="more-reading-all">See all case studies →</a>
+    </div>
+    <div class="more-reading-grid">
+      <a href="https://www.imagine.art/business/case-studies/buzz-lab" class="mr-card">
+        <div class="mr-card-img"><img src="../assets/Buzzlab.png" alt="Buzz Lab" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="mr-card-tag">Agency</div>
+        <p class="mr-card-title">How a social media agency produces in 2 hours what used to take days</p>
+      </a>
+      <a href="https://www.imagine.art/business/case-studies/xolour" class="mr-card">
+        <div class="mr-card-img"><img src="../assets/xolour.png" alt="Xolour" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="mr-card-tag">Agency</div>
+        <p class="mr-card-title">How an advertising agency rebuilt its entire offering around AI</p>
+      </a>
+      <a href="https://www.imagine.art/business/case-studies/withfeeling" class="mr-card">
+        <div class="mr-card-img"><img src="../assets/withfeeling.png" alt="WithFeeling" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="mr-card-tag">Creative Agency</div>
+        <p class="mr-card-title">How a sonic branding agency replaced stock libraries with on-brand visuals</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-col">
+      <span class="footer-col-head">Platform</span>
+      <a href="https://www.imagine.art/workflow">Workflows</a>
+      <a href="https://www.imagine.art/ad-studio">Ad Studio</a>
+      <a href="#">AI Fashion Studio</a>
+      <a href="https://www.imagine.art/ai-film-studio">Film Studio</a>
+      <a href="https://www.imagine.art/mcp">MCP Integration</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-head">Solutions</span>
+      <a href="https://www.imagine.art/business/enterprise">Enterprise</a>
+      <a href="https://www.imagine.art/teams-plan">Teams Plan</a>
+      <a href="https://www.imagine.art/business/solutions/agencies">Agencies &amp; Studios</a>
+      <a href="https://www.imagine.art/business/content-at-scale">Content at Scale</a>
+      <a href="https://www.imagine.art/business/solutions/ecommerce">E-commerce</a>
+      <a href="https://www.imagine.art/personal-computer">Personal Computer</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-head">Industries</span>
+      <a href="https://www.imagine.art/business/industries/food">Food &amp; Beverage</a>
+      <a href="https://www.imagine.art/business/industries/fashion">Fashion</a>
+      <a href="https://www.imagine.art/business/industries/real-estate">Real Estate</a>
+      <a href="https://www.imagine.art/business/industries/travel">Travel</a>
+      <a href="https://www.imagine.art/business/industries/automotive">Automotive</a>
+      <a href="https://www.imagine.art/business/industries/healthcare">Healthcare</a>
+      <a href="https://www.imagine.art/business/industries/fitness-sports">Fitness &amp; Sports</a>
+      <a href="https://www.imagine.art/business/industries/education">Education</a>
+      <a href="https://www.imagine.art/business/solutions/small-businesses">Small Businesses</a>
+      <a href="https://www.imagine.art/business/solutions/marketing-teams">Marketing Teams</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-head">Resources</span>
+      <a href="https://www.imagine.art/business/resources">Resources</a>
+      <a href="https://www.imagine.art/subscription">Pricing</a>
+      <a href="https://help.imagine.art/">Help Center</a>
+      <a href="https://www.imagine.art/api/home">API Docs</a>
+      <a href="https://www.imagine.art/business/enterprise#enterprise-contact-form">Contact Sales</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <a href="https://www.imagine.art" class="f-wm"><svg height="24" width="152" viewBox="0 0 381 60" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#fwc)"><path d="M58.9513 15.6866C58.9513 7.02304 51.9395 0 43.2783 0H15.5993C6.97502 0 0 6.99539 0 15.6037V43.4009C0 52.0092 6.97502 58.9862 15.5993 58.9862H43.3796C51.9855 58.9862 58.979 51.9908 58.979 43.3825V15.6866H58.9606H58.9513Z" fill="url(#fw0)"/><path d="M29.4756 47.3442C32.2306 39.0862 38.7541 32.3581 47.3139 29.5101C38.7541 26.6622 32.2213 19.9157 29.4756 11.6576C26.7206 19.9157 20.197 26.6438 11.6372 29.4917C20.197 32.3396 26.7298 39.0862 29.4756 47.3442Z" fill="url(#fw1)"/><path d="M58.9514 15.2816L54.6577 14.2402L42.1359 10.7286C40.4405 22.0374 47.4431 22.4982 53.635 23.9452C56.5927 24.6365 58.9699 25.8715 58.9699 30.2678V15.2816H58.9514Z" fill="url(#fw2)"/><path d="M5.33492 35.038C2.37722 34.3468 0 33.1302 0 28.7155V43.7108L4.29374 44.7523L16.8156 48.2638C18.511 36.9551 11.5083 36.4943 5.31649 35.0473L5.33492 35.0288V35.038Z" fill="white"/><path d="M224.776 8.57894C224.776 5.84162 226.923 3.75867 229.651 3.75867C232.378 3.75867 234.525 5.84162 234.525 8.57894C234.525 11.3163 232.378 13.3992 229.651 13.3992C226.923 13.3992 224.776 11.3163 224.776 8.57894Z" fill="#ffffff"/><path d="M233.502 17.6771H225.781V48.0089H233.502V17.6771Z" fill="#ffffff"/><path d="M239.316 28.744V48.0159H247.038V31.2509C247.038 22.1542 260.767 22.1542 260.767 31.2509V48.0159H268.488V28.744C268.488 13.0666 239.298 13.0666 239.298 28.744H239.316Z" fill="#ffffff"/><path d="M122.132 20.4714C114.199 13.8815 96.8027 16.6373 96.8027 28.7295V48.0013H104.524V31.2364C104.524 22.1396 118.253 22.1396 118.253 31.2364V48.0013H125.974V31.2364C125.974 22.1396 139.703 22.1396 139.703 31.2364V48.0013H147.425V28.7295C147.425 16.6373 130.029 13.8815 122.095 20.4714H122.123H122.132Z" fill="#ffffff"/><path d="M288.178 16.9376C278.9 16.9376 271.888 23.7763 271.888 32.8177C271.888 41.8592 278.909 48.6979 288.298 48.6979C295.448 48.6979 301.299 44.8362 303.759 39.1219H295.181C293.734 40.8085 291.339 41.9698 288.473 41.9698C284.317 41.9698 281.157 39.4168 280.162 35.4998H304.229C304.395 34.7256 304.469 33.7763 304.469 32.9468C304.469 23.7855 297.447 16.9468 288.178 16.9468V16.9376ZM280.217 29.85C281.286 26.0989 284.262 23.6565 288.178 23.6565C292.094 23.6565 295.254 26.1542 296.194 29.85H280.199H280.217Z" fill="#ffffff"/><path d="M212.669 21.1066C210.228 18.4983 206.846 16.95 202.746 16.95C194.361 16.95 188.003 23.4937 188.003 32.0652C188.003 40.6366 194.361 47.1804 202.82 47.1804C206.865 47.1804 210.246 45.632 212.688 43.079V45.0974C212.688 50.1573 209.656 53.1896 204.893 53.1896C201.806 53.1896 199.134 51.8993 198.001 49.8163H189.874C191.32 56.0559 197.236 60.0099 204.828 60.0099C214.162 60.0099 220.409 53.9453 220.409 44.7288V17.6688H212.688V21.1251V21.1066H212.669ZM204.358 39.9453C199.539 39.9453 195.974 36.5629 195.974 32.0375C195.974 27.5122 199.539 24.185 204.358 24.185C209.177 24.185 212.688 27.5675 212.688 32.0375C212.688 36.5076 209.067 39.9453 204.358 39.9453Z" fill="#ffffff"/><path d="M381 25.1063V17.6593H374.136V8.59021H366.414V17.6593H359.596C352.299 17.6593 345.01 21.5764 345.01 29.4105V48.0096H352.732V31.9174C352.732 27.3644 356.168 25.1156 359.596 25.1156H366.414V36.5902C366.414 44.4243 373.712 48.3414 381 48.3414V40.922C377.563 40.922 374.136 38.6455 374.136 34.0925V25.1156H381V25.1063Z" fill="#ffffff"/><path d="M176.163 17.6546V21.2214C176.163 21.2214 176.108 21.1477 176.08 21.1201C167.336 11.627 151.497 19.6915 151.479 32.8067C151.479 45.9219 167.327 53.968 176.08 44.4933C176.108 44.4657 176.136 44.4196 176.163 44.3919V47.9588H183.885V17.6546H176.163ZM167.779 41.1938C163.015 41.1938 159.449 37.5717 159.449 32.8067C159.449 28.0417 163.015 24.4196 167.779 24.4196C172.542 24.4196 176.163 28.0417 176.163 32.8067C176.163 37.5717 172.598 41.1938 167.779 41.1938Z" fill="#ffffff"/><path d="M91.9655 10.9879H84.2441V47.9925H91.9655V10.9879Z" fill="#ffffff"/><path d="M318.861 8.07898H328.287L343.619 48.0052H334.884L332.046 40.2541H314.862L312.089 48.0052H303.474L318.861 8.07898ZM329.337 32.8993L323.496 16.8716L317.599 32.8993H329.347H329.337Z" fill="#ffffff"/></g><defs><linearGradient id="fw0" x1="4.56" y1="54.41" x2="54.39" y2="4.62" gradientUnits="userSpaceOnUse"><stop stop-color="#240E77"/><stop offset="0.57" stop-color="#34195B"/><stop offset="1" stop-color="#4E2B78"/></linearGradient><linearGradient id="fw1" x1="19.8" y1="39.17" x2="38.93" y2="20.07" gradientUnits="userSpaceOnUse"><stop stop-color="#FBF9FF"/><stop offset="0.05" stop-color="#E6E0F8"/><stop offset="0.14" stop-color="#CABFEF"/><stop offset="0.23" stop-color="#B5A5E8"/><stop offset="0.32" stop-color="#A693E2"/><stop offset="0.41" stop-color="#9C88DF"/><stop offset="0.52" stop-color="#9A85DF"/><stop offset="0.62" stop-color="#A189E1"/><stop offset="0.77" stop-color="#B694EA"/><stop offset="0.95" stop-color="#D8A6F7"/><stop offset="0.96" stop-color="#DAA7F8"/></linearGradient><linearGradient id="fw2" x1="43.31" y1="22.79" x2="59.58" y2="17.64" gradientUnits="userSpaceOnUse"><stop stop-color="#CC98F8"/><stop offset="0.57" stop-color="#F2C2FA"/><stop offset="1" stop-color="white"/></linearGradient><clipPath id="fwc"><rect width="381" height="60" fill="white"/></clipPath></defs></svg></a>
+    <span class="f-copy">&copy; 2026 ImagineArt. All rights reserved.</span>
+    <div class="f-legal">
+      <a href="https://www.imagine.art/privacy-policy">Privacy Policy</a>
+      <a href="https://www.imagine.art/terms-and-conditions">Terms of Service</a>
+      <a href="#">Security</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+
